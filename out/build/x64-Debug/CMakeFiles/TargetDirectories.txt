@@ -1,0 +1,3 @@
+C:/Users/DanBoh01/source/repos/ClickerGameByDanBoh01/out/build/x64-Debug/CMakeFiles/ClickerGameByDanBoh01.dir
+C:/Users/DanBoh01/source/repos/ClickerGameByDanBoh01/out/build/x64-Debug/CMakeFiles/edit_cache.dir
+C:/Users/DanBoh01/source/repos/ClickerGameByDanBoh01/out/build/x64-Debug/CMakeFiles/rebuild_cache.dir
