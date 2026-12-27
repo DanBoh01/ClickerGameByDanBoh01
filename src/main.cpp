@@ -15,6 +15,7 @@ int main()
     {
         BeginDrawing();
         ClearBackground(RAYWHITE);
+        SetTargetFPS(30);
         DrawText("DanBoh01 Clicker!", 280, 20, 30, DARKGRAY);
         DrawText(FPS.c_str(), 10, 10, 15, DARKGRAY);
         //int GetFPS(void);
