@@ -8,6 +8,7 @@ int main()
     int WindowHeight = 400;
     int ClickerGameProgress = 0;
     string ProgressBarSizeText = "0";
+    string FPS = "FPS: " + to_string(GetFPS());
     InitWindow(WindowWidth, WindowHeight, "DanBoh01 Clicker");
 
     while (!WindowShouldClose())
@@ -15,6 +16,8 @@ int main()
         BeginDrawing();
         ClearBackground(RAYWHITE);
         DrawText("DanBoh01 Clicker!", 280, 20, 30, DARKGRAY);
+        DrawText(FPS.c_str(), 10, 10, 15, DARKGRAY);
+        //int GetFPS(void);
         DrawRectangle(0, 70, WindowWidth, 50, DARKGRAY);
 
         DrawRectangle(0, 70, ClickerGameProgress, 50, GREEN);
@@ -62,6 +65,7 @@ int main()
         }
         //button 2 engine end
         DrawText(ProgressBarSizeText.c_str(), 10, 80, 30, BLACK);
+        FPS = "FPS: " + to_string(GetFPS());
         EndDrawing();
     }
 
