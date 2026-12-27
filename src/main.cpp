@@ -32,8 +32,6 @@ int main()
                     else {
                         ClickerGameProgress = 0;
                     }
-
-
                 }
         }
         EndDrawing();
