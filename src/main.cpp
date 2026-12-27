@@ -2,6 +2,23 @@
 #include <string>
 using namespace std;
 
+//trying to make the button structured, so i dont copy the whole thing
+void Button(int x, int y, int width, int height) {
+    DrawRectangle(x, y, width, height, DARKBLUE);
+    
+    if (GetMouseX() >= x &&
+        GetMouseY() >= y &&
+        GetMouseX() <= x + width &&
+        GetMouseY() <= y + height) {
+        DrawRectangle(x, y, width, height, DARKGREEN);
+        if (IsMouseButtonDown(MOUSE_LEFT_BUTTON) == true) {
+            DrawRectangle(x, y, width, height, GREEN);
+            // an action, but how?...
+            //no clue, but ill test if i can actually place it anywhere
+        }
+    }
+}
+
 int main()
 {
     int WindowWidth = 800;
@@ -67,6 +84,8 @@ int main()
         //button 2 engine end
         DrawText(ProgressBarSizeText.c_str(), 10, 80, 30, BLACK);
         FPS = "FPS: " + to_string(GetFPS());
+
+        Button(700, 300, 50, 50); // the button
         EndDrawing();
     }
 
