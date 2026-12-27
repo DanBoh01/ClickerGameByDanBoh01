@@ -19,7 +19,7 @@ int main()
 
         DrawRectangle(0, 70, ClickerGameProgress, 50, GREEN);
 
-        //button engine
+        //button 1 engine start 
         DrawRectangle(300, 200, WindowWidth - (300 * 2), 50, DARKBLUE);
         int buttonsizeX = WindowWidth - (300 * 2);
         if (GetMouseX() >= 300 &&
@@ -39,6 +39,28 @@ int main()
                     }
                 }
         }
+        //buton 1 engine end
+
+        //button 2 engine start
+        DrawRectangle(300, 300, WindowWidth - (300 * 2), 50, DARKBLUE);
+        if (GetMouseX() >= 300 &&
+            GetMouseY() >= 300 &&
+            GetMouseX() <= 300 + buttonsizeX &&
+            GetMouseY() <= 350) {
+            DrawRectangle(300, 300, buttonsizeX, 50, DARKGREEN);
+            if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) == true) {
+                DrawRectangle(300, 300, buttonsizeX, 50, GREEN);
+                ProgressBarSizeText = to_string(ClickerGameProgress);
+
+                if (ClickerGameProgress < WindowWidth) {
+                    ClickerGameProgress++;
+                }
+                else {
+                    ClickerGameProgress = 0;
+                }
+            }
+        }
+        //button 2 engine end
         DrawText(ProgressBarSizeText.c_str(), 10, 80, 30, BLACK);
         EndDrawing();
     }
