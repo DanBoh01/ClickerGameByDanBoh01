@@ -1,10 +1,13 @@
 ﻿#include "raylib.h"
+#include <string>
+using namespace std;
 
 int main()
 {
     int WindowWidth = 800;
     int WindowHeight = 400;
     int ClickerGameProgress = 0;
+    string ProgressBarSizeText = "0";
     InitWindow(WindowWidth, WindowHeight, "DanBoh01 Clicker");
 
     while (!WindowShouldClose())
@@ -26,6 +29,8 @@ int main()
                 DrawRectangle(300, 200, buttonsizeX, 50, DARKGREEN);
                 if (IsMouseButtonDown(MOUSE_LEFT_BUTTON) == true) {
                     DrawRectangle(300, 200, buttonsizeX, 50, GREEN);
+                    ProgressBarSizeText = to_string(ClickerGameProgress);
+                    
                     if (ClickerGameProgress < WindowWidth) {
                         ClickerGameProgress++;
                     }
@@ -34,6 +39,7 @@ int main()
                     }
                 }
         }
+        DrawText(ProgressBarSizeText.c_str(), 10, 80, 30, BLACK);
         EndDrawing();
     }
 
