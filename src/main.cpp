@@ -2,6 +2,18 @@
 #include <string>
 using namespace std;
 
+int ProgressBarGrowth(int x, int y, int width, int height, int progress, int limit) {
+    DrawRectangle(x, y, width, height, GREEN);
+
+    if (progress < limit) {
+        progress++;
+    }
+    else {
+        progress = 0;
+    }
+    return progress;
+}
+
 //trying to make the button structured, so i dont copy the whole thing
 void Button(int x, int y, int width, int height) {
     DrawRectangle(x, y, width, height, DARKBLUE);
@@ -50,6 +62,7 @@ int main()
                 DrawRectangle(300, 200, buttonsizeX, 50, DARKGREEN);
                 if (IsMouseButtonDown(MOUSE_LEFT_BUTTON) == true) {
                     DrawRectangle(300, 200, buttonsizeX, 50, GREEN);
+                    /*old action
                     ProgressBarSizeText = to_string(ClickerGameProgress);
                     
                     if (ClickerGameProgress < WindowWidth) {
@@ -58,6 +71,12 @@ int main()
                     else {
                         ClickerGameProgress = 0;
                     }
+                    old action*/
+                    //new action
+                    //not working properly, darn it
+                    ProgressBarSizeText = to_string(ProgressBarGrowth(
+                    300, 200, buttonsizeX, 50, ClickerGameProgress, WindowWidth
+                    ));
                 }
         }
         //buton 1 engine end
