@@ -2,7 +2,7 @@
 #include <string>
 using namespace std;
 
-int ProgressBarGrowth(int x, int y, int width, int height, int progress, int limit) {
+int ProgressBarGrowth(int x, int y, int width, int height, int &progress, int limit) {
     DrawRectangle(x, y, width, height, GREEN);
 
     if (progress < limit) {
