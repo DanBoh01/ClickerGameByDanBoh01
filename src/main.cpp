@@ -38,6 +38,13 @@ public:
         DrawRectangle(PBx, PBy, PBw, PBh, DARKGRAY); //Progress Bar Body
         DrawRectangle(PBx, PBy, PBp, PBh, GREEN); //Progress Bar Progress
     }
+
+    void ResetCheck() {
+        if (PBp > PBw) {
+            PBp = 0;
+        }
+    }
+
 };
 
 //trying to make the button structured, so i dont copy the whole thing
@@ -74,12 +81,13 @@ int main()
         ClearBackground(RAYWHITE);
         SetTargetFPS(30);
 
-        /*
-        pb1.Draw();
+        
         pb1.PBx = 0;
-        pb1.PBy = 70;
-        pb1.
-        */
+        pb1.PBy = 350;
+        
+
+        pb1.Draw();
+        
 
         DrawText("DanBoh01 Clicker!", 280, 20, 30, DARKGRAY);
         DrawText(FPS.c_str(), 10, 10, 15, DARKGRAY);
@@ -118,6 +126,7 @@ int main()
                     cout << "Old: " << pb1.PBp << "\n";
                     pb1.PBp = pb1.PBp+1;
                     cout << "New: " << pb1.PBp << "\n";
+                    pb1.ResetCheck();
 
                 }
         }
