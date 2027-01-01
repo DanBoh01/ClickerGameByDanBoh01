@@ -1,5 +1,6 @@
 ﻿#include "raylib.h"
 #include <string>
+#include <iostream>
 using namespace std;
 
 int ProgressBarGrowth(int x, int y, int width, int height, int &progress, int limit) {
@@ -13,6 +14,31 @@ int ProgressBarGrowth(int x, int y, int width, int height, int &progress, int li
     }
     return progress;
 }
+
+class ProgressBar {
+    
+    
+public:
+
+    int PBx;
+    int PBy;
+    int PBw; //width
+    int PBh; //height
+    int PBp; //progress
+
+    ProgressBar(){
+        PBx = 0;
+        PBy = 0;
+        PBw = 200;
+        PBh = 50;
+        PBp = 10;
+    }
+
+    void Draw() {
+        DrawRectangle(PBx, PBy, PBw, PBh, DARKGRAY); //Progress Bar Body
+        DrawRectangle(PBx, PBy, PBp, PBh, GREEN); //Progress Bar Progress
+    }
+};
 
 //trying to make the button structured, so i dont copy the whole thing
 void Button(int x, int y, int width, int height) {
@@ -40,11 +66,21 @@ int main()
     string FPS = "FPS: " + to_string(GetFPS());
     InitWindow(WindowWidth, WindowHeight, "DanBoh01 Clicker");
 
+    ProgressBar pb1;
+
     while (!WindowShouldClose())
     {
         BeginDrawing();
         ClearBackground(RAYWHITE);
         SetTargetFPS(30);
+
+        /*
+        pb1.Draw();
+        pb1.PBx = 0;
+        pb1.PBy = 70;
+        pb1.
+        */
+
         DrawText("DanBoh01 Clicker!", 280, 20, 30, DARKGRAY);
         DrawText(FPS.c_str(), 10, 10, 15, DARKGRAY);
         //int GetFPS(void);
@@ -77,6 +113,12 @@ int main()
                     ProgressBarSizeText = to_string(ProgressBarGrowth(
                     300, 200, buttonsizeX, 50, ClickerGameProgress, WindowWidth
                     ));
+
+                   
+                    cout << "Old: " << pb1.PBp << "\n";
+                    pb1.PBp = pb1.PBp+1;
+                    cout << "New: " << pb1.PBp << "\n";
+
                 }
         }
         //buton 1 engine end
@@ -105,6 +147,10 @@ int main()
         FPS = "FPS: " + to_string(GetFPS());
 
         Button(700, 300, 50, 50); // the button
+
+        
+        
+
         EndDrawing();
     }
 
