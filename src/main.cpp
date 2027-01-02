@@ -31,8 +31,38 @@ public:
     }
 };
 
+class Button {
+public:
+    int Bx;
+    int By;
+    int Bw; //width
+    int Bh; //height
+
+    Button() {
+        Bx = 0;
+        By = 0;
+        Bw = 50; //width
+        Bh = 50;
+    }
+
+    void Draw() {
+        DrawRectangle(Bx, By, Bw, Bh, DARKGRAY);
+        if (GetMouseX() >= Bx &&
+            GetMouseY() >= By &&
+            GetMouseX() <= Bx + Bw &&
+            GetMouseY() <= By + Bh) {
+            DrawRectangle(Bx, By, Bw, Bh, GRAY);
+            if (IsMouseButtonDown(MOUSE_LEFT_BUTTON) == true) {
+                DrawRectangle(Bx, By, Bw, Bh, LIGHTGRAY);
+                // an action, but how?...
+                //no clue, but ill test if i can actually place it anywhere
+            }
+        }
+    }
+};
+
 //trying to make the button structured, so i dont copy the whole thing
-void Button(int x, int y, int width, int height) {
+/*void Button(int x, int y, int width, int height) {
     DrawRectangle(x, y, width, height, DARKBLUE);
     
     if (GetMouseX() >= x &&
@@ -46,7 +76,7 @@ void Button(int x, int y, int width, int height) {
             //no clue, but ill test if i can actually place it anywhere
         }
     }
-}
+}*/
 
 int main()
 {
@@ -60,12 +90,14 @@ int main()
     InitWindow(WindowWidth, WindowHeight, "DanBoh01 Clicker");
 
     ProgressBar pb1;
+    Button button1;
 
     while (!WindowShouldClose())
     {
         BeginDrawing();
         ClearBackground(RAYWHITE);
         
+        button1.Draw();
         
         pb1.PBx = 0;
         pb1.PBy = 70;
@@ -116,7 +148,7 @@ int main()
         DrawText(ProgressBarSizeText.c_str(), 10, 80, 30, BLACK);
         FPS = "FPS: " + to_string(GetFPS());
 
-        Button(700, 300, 50, 50); // the button
+        //Button(700, 300, 50, 50); // the button
 
         EndDrawing();
     }
