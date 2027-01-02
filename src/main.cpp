@@ -52,7 +52,9 @@ int main()
 {
     int WindowWidth = 800;
     int WindowHeight = 400;
-    int ClickerGameProgress = 0;
+    
+    SetTargetFPS(30); // FPS Limit
+
     string ProgressBarSizeText = "0";
     string FPS = "FPS: " + to_string(GetFPS());
     InitWindow(WindowWidth, WindowHeight, "DanBoh01 Clicker");
@@ -63,7 +65,7 @@ int main()
     {
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        SetTargetFPS(30);
+        
         
         pb1.PBx = 0;
         pb1.PBy = 70;
