@@ -1,25 +1,10 @@
 ﻿#include "raylib.h"
 #include <string>
-#include <iostream>
 using namespace std;
-
-int ProgressBarGrowth(int x, int y, int width, int height, int &progress, int limit) {
-    DrawRectangle(x, y, width, height, GREEN);
-
-    if (progress < limit) {
-        progress++;
-    }
-    else {
-        progress = 0;
-    }
-    return progress;
-}
 
 class ProgressBar {
     
-    
 public:
-
     int PBx;
     int PBy;
     int PBw; //width
@@ -31,7 +16,7 @@ public:
         PBy = 0;
         PBw = 200;
         PBh = 50;
-        PBp = 10;
+        PBp = 0;
     }
 
     void Draw() {
@@ -44,7 +29,6 @@ public:
             PBp = 0;
         }
     }
-
 };
 
 //trying to make the button structured, so i dont copy the whole thing
@@ -80,21 +64,16 @@ int main()
         BeginDrawing();
         ClearBackground(RAYWHITE);
         SetTargetFPS(30);
-
         
         pb1.PBx = 0;
-        pb1.PBy = 350;
-        
+        pb1.PBy = 70;
+        pb1.PBw = WindowWidth;
+        pb1.PBh = 50;
 
         pb1.Draw();
         
-
         DrawText("DanBoh01 Clicker!", 280, 20, 30, DARKGRAY);
         DrawText(FPS.c_str(), 10, 10, 15, DARKGRAY);
-        //int GetFPS(void);
-        DrawRectangle(0, 70, WindowWidth, 50, DARKGRAY);
-
-        DrawRectangle(0, 70, ClickerGameProgress, 50, GREEN);
 
         //button 1 engine start 
         DrawRectangle(300, 200, WindowWidth - (300 * 2), 50, DARKBLUE);
@@ -105,29 +84,12 @@ int main()
             GetMouseY() <= 250) {
                 DrawRectangle(300, 200, buttonsizeX, 50, DARKGREEN);
                 if (IsMouseButtonDown(MOUSE_LEFT_BUTTON) == true) {
-                    DrawRectangle(300, 200, buttonsizeX, 50, GREEN);
-                    /*old action
-                    ProgressBarSizeText = to_string(ClickerGameProgress);
-                    
-                    if (ClickerGameProgress < WindowWidth) {
-                        ClickerGameProgress++;
-                    }
-                    else {
-                        ClickerGameProgress = 0;
-                    }
-                    old action*/
-                    //new action
-                    //not working properly, darn it
-                    ProgressBarSizeText = to_string(ProgressBarGrowth(
-                    300, 200, buttonsizeX, 50, ClickerGameProgress, WindowWidth
-                    ));
 
-                   
-                    cout << "Old: " << pb1.PBp << "\n";
+                    ProgressBarSizeText = to_string(pb1.PBp);
+
                     pb1.PBp = pb1.PBp+1;
-                    cout << "New: " << pb1.PBp << "\n";
-                    pb1.ResetCheck();
 
+                    pb1.ResetCheck();
                 }
         }
         //buton 1 engine end
@@ -140,15 +102,12 @@ int main()
             GetMouseY() <= 350) {
             DrawRectangle(300, 300, buttonsizeX, 50, DARKGREEN);
             if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) == true) {
-                DrawRectangle(300, 300, buttonsizeX, 50, GREEN);
-                ProgressBarSizeText = to_string(ClickerGameProgress);
 
-                if (ClickerGameProgress < WindowWidth) {
-                    ClickerGameProgress++;
-                }
-                else {
-                    ClickerGameProgress = 0;
-                }
+                ProgressBarSizeText = to_string(pb1.PBp);
+
+                pb1.PBp = pb1.PBp + 1;
+
+                pb1.ResetCheck();
             }
         }
         //button 2 engine end
@@ -156,9 +115,6 @@ int main()
         FPS = "FPS: " + to_string(GetFPS());
 
         Button(700, 300, 50, 50); // the button
-
-        
-        
 
         EndDrawing();
     }
