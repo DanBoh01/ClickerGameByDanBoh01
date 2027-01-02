@@ -1,5 +1,6 @@
 ﻿#include "raylib.h"
 #include <string>
+#include <functional>
 using namespace std;
 
 class ProgressBar {
@@ -45,7 +46,31 @@ public:
         Bh = 50;
     }
 
-    void Draw() {
+    function<void()> OnClick;
+
+    void Action() { //testing
+        if (OnClick) {
+            OnClick();
+        }
+    }
+
+    void DrawClickable() {
+        DrawRectangle(Bx, By, Bw, Bh, DARKGRAY);
+        if (GetMouseX() >= Bx &&
+            GetMouseY() >= By &&
+            GetMouseX() <= Bx + Bw &&
+            GetMouseY() <= By + Bh) {
+            DrawRectangle(Bx, By, Bw, Bh, GRAY);
+            if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) == true) {
+                DrawRectangle(Bx, By, Bw, Bh, LIGHTGRAY);
+
+                Action();//okay it works! but theres another problem.
+                //how to be able to put ANYTHING inside action?
+            }
+        }
+    }
+
+    void DrawPushable() {
         DrawRectangle(Bx, By, Bw, Bh, DARKGRAY);
         if (GetMouseX() >= Bx &&
             GetMouseY() >= By &&
@@ -54,29 +79,13 @@ public:
             DrawRectangle(Bx, By, Bw, Bh, GRAY);
             if (IsMouseButtonDown(MOUSE_LEFT_BUTTON) == true) {
                 DrawRectangle(Bx, By, Bw, Bh, LIGHTGRAY);
-                // an action, but how?...
-                //no clue, but ill test if i can actually place it anywhere
+
+                Action();//okay it works! but theres another problem.
+                //how to be able to put ANYTHING inside action?
             }
         }
     }
 };
-
-//trying to make the button structured, so i dont copy the whole thing
-/*void Button(int x, int y, int width, int height) {
-    DrawRectangle(x, y, width, height, DARKBLUE);
-    
-    if (GetMouseX() >= x &&
-        GetMouseY() >= y &&
-        GetMouseX() <= x + width &&
-        GetMouseY() <= y + height) {
-        DrawRectangle(x, y, width, height, DARKGREEN);
-        if (IsMouseButtonDown(MOUSE_LEFT_BUTTON) == true) {
-            DrawRectangle(x, y, width, height, GREEN);
-            // an action, but how?...
-            //no clue, but ill test if i can actually place it anywhere
-        }
-    }
-}*/
 
 int main()
 {
@@ -97,7 +106,7 @@ int main()
         BeginDrawing();
         ClearBackground(RAYWHITE);
         
-        button1.Draw();
+        
         
         pb1.PBx = 0;
         pb1.PBy = 70;
@@ -110,22 +119,24 @@ int main()
         DrawText(FPS.c_str(), 10, 10, 15, DARKGRAY);
 
         //button 1 engine start 
-        DrawRectangle(300, 200, WindowWidth - (300 * 2), 50, DARKBLUE);
+
+        
+        button1.Bx = 300;
+        button1.By = 200;
+        button1.Bw = WindowWidth - (300 * 2); //width
+        button1.Bh = 50;
+
+        button1.DrawPushable();
+
+        button1.OnClick = [&]() {
+            ProgressBarSizeText = to_string(pb1.PBp);
+
+            pb1.PBp = pb1.PBp + 1;
+
+            pb1.ResetCheck();
+        };
+
         int buttonsizeX = WindowWidth - (300 * 2);
-        if (GetMouseX() >= 300 &&
-            GetMouseY() >= 200 &&
-            GetMouseX() <= 300+buttonsizeX &&
-            GetMouseY() <= 250) {
-                DrawRectangle(300, 200, buttonsizeX, 50, DARKGREEN);
-                if (IsMouseButtonDown(MOUSE_LEFT_BUTTON) == true) {
-
-                    ProgressBarSizeText = to_string(pb1.PBp);
-
-                    pb1.PBp = pb1.PBp+1;
-
-                    pb1.ResetCheck();
-                }
-        }
         //buton 1 engine end
 
         //button 2 engine start
@@ -136,6 +147,7 @@ int main()
             GetMouseY() <= 350) {
             DrawRectangle(300, 300, buttonsizeX, 50, DARKGREEN);
             if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) == true) {
+                DrawRectangle(300, 300, buttonsizeX, 50, GREEN);
 
                 ProgressBarSizeText = to_string(pb1.PBp);
 
