@@ -68,6 +68,7 @@ public:
                 //how to be able to put ANYTHING inside action?
             }
         }
+        DrawText("Click", Bx + 65, By + 10, 30, BLACK);
     }
 
     void DrawPushable() {
@@ -84,6 +85,7 @@ public:
                 //how to be able to put ANYTHING inside action?
             }
         }
+        DrawText("Push", Bx+65, By + 10, 30, BLACK);
     }
 };
 
@@ -100,27 +102,28 @@ int main()
 
     ProgressBar pb1;
     Button button1;
+    Button btn2;
 
     while (!WindowShouldClose())
     {
         BeginDrawing();
-        ClearBackground(RAYWHITE);
+        ClearBackground(RAYWHITE); //background color
         
+        //text
+        DrawText("DanBoh01 Clicker!", 280, 20, 30, DARKGRAY);
+        DrawText("alpha 0.2.1", 20, 370, 10, DARKGRAY);
+        FPS = "FPS: " + to_string(GetFPS());
+        DrawText(FPS.c_str(), 10, 10, 15, DARKGRAY);
         
-        
+        //progress bar
         pb1.PBx = 0;
         pb1.PBy = 70;
         pb1.PBw = WindowWidth;
         pb1.PBh = 50;
 
         pb1.Draw();
-        
-        DrawText("DanBoh01 Clicker!", 280, 20, 30, DARKGRAY);
-        DrawText(FPS.c_str(), 10, 10, 15, DARKGRAY);
 
-        //button 1 engine start 
-
-        
+        //button 1
         button1.Bx = 300;
         button1.By = 200;
         button1.Bw = WindowWidth - (300 * 2); //width
@@ -136,31 +139,24 @@ int main()
             pb1.ResetCheck();
         };
 
-        int buttonsizeX = WindowWidth - (300 * 2);
-        //buton 1 engine end
+        //button 2
+        btn2.Bx = 300;
+        btn2.By = 300;
+        btn2.Bw = WindowWidth - (300 * 2); //width
+        btn2.Bh = 50;
 
-        //button 2 engine start
-        DrawRectangle(300, 300, WindowWidth - (300 * 2), 50, DARKBLUE);
-        if (GetMouseX() >= 300 &&
-            GetMouseY() >= 300 &&
-            GetMouseX() <= 300 + buttonsizeX &&
-            GetMouseY() <= 350) {
-            DrawRectangle(300, 300, buttonsizeX, 50, DARKGREEN);
-            if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) == true) {
-                DrawRectangle(300, 300, buttonsizeX, 50, GREEN);
+        btn2.DrawClickable();
+        
+        btn2.OnClick = [&]() {
+            ProgressBarSizeText = to_string(pb1.PBp);
 
-                ProgressBarSizeText = to_string(pb1.PBp);
+            pb1.PBp = pb1.PBp + 1;
 
-                pb1.PBp = pb1.PBp + 1;
+            pb1.ResetCheck();
+        };
 
-                pb1.ResetCheck();
-            }
-        }
-        //button 2 engine end
+        //textbar progress number
         DrawText(ProgressBarSizeText.c_str(), 10, 80, 30, BLACK);
-        FPS = "FPS: " + to_string(GetFPS());
-
-        //Button(700, 300, 50, 50); // the button
 
         EndDrawing();
     }
